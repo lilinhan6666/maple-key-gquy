@@ -1,0 +1,72 @@
+{
+  "mode": "mode_b",
+  "output_filename": "adapted.pptx",
+  "ea_font": "Noto Sans CJK SC",
+  "slides": [
+    {
+      "component": "cover",
+      "title": "380 K 退火调控钙钛矿光伏薄膜光电表征",
+      "subtitle": "Perovskite Thin-Film Template Adaptation Demo (PV-007 Series)",
+      "authors": "Photovoltaic Materials Characterization Group"
+    },
+    {
+      "component": "metric_banner",
+      "title": "380 K 退火显著提升器件光电转换效率",
+      "metrics": [
+        {"value": "24.6%", "label": "PCE"},
+        {"value": "1.18 V", "label": "Voc"},
+        {"value": "25.4 mA/cm²", "label": "Jsc"}
+      ],
+      "bullets": [
+        "器件 PV-007 在 380 K 下取得 24.6% 效率，较 300 K 基线 19.6% 提升 5.0%"
+      ],
+      "evidence": [
+        {
+          "source": "pv_paper.pdf",
+          "page": 1,
+          "quote": "Device PV-007 at 380 K reached PCE 24.6%, Voc 1.18 V, Jsc 25.4 mA/cm2, gaining 5.0% over 19.6% at 300 K."
+        }
+      ],
+      "bottom_bar": "测试条件：AM 1.5G 实验室封装样品",
+      "speaker_notes": "本页汇总 380 K 条件下 PV-007 取得的 24.6% 效率与 1.18 V 开路电压。"
+    },
+    {
+      "component": "visual_panel",
+      "title": "宽幅 300-DPI 论文原图自动置顶与暗底白托盘适配",
+      "pdf_crop": {"page": 2, "bbox_frac": [0.08, 0.10, 0.90, 0.36]},
+      "bullets": [
+        "Fig. 1 展示 380 K 退火后的致密晶粒形貌"
+      ],
+      "evidence": [
+        {
+          "source": "pv_paper.pdf",
+          "page": 2,
+          "quote": "Fig. 1 shows dense perovskite grain morphology after 380 K annealing."
+        }
+      ],
+      "speaker_notes": "Fig. 1 验证了 380 K 热退火对晶界致密度的积极作用。"
+    },
+    {
+      "component": "data_table",
+      "title": "三温区光伏性能学术三线表对比",
+      "table": {
+        "headers": ["Condition", "Voc (V)", "Jsc (mA/cm²)", "PCE (%)"],
+        "rows": [
+          ["300 K", "1.09", "23.5", "19.6"],
+          ["350 K", "1.14", "24.6", "22.0"],
+          ["380 K", "1.18", "25.4", "24.6"]
+        ],
+        "baseline_row": 0,
+        "highlight_row": 2
+      },
+      "evidence": [
+        {
+          "source": "pv_paper.pdf",
+          "page": 2,
+          "quote": "Table 1 lists 300 K (1.09 V, 23.5 mA/cm2, 19.6%), 350 K (1.14 V, 24.6 mA/cm2, 22.0%), and 380 K (1.18 V, 25.4 mA/cm2, 24.6%)."
+        }
+      ],
+      "speaker_notes": "Table 1 汇总了 300 K、350 K 与 380 K 三组对照的关键光电指标。"
+    }
+  ]
+}

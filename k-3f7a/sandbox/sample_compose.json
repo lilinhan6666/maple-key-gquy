@@ -1,0 +1,37 @@
+{
+  "target_rel": "figures/fig2_pv_characterization_flow.svg",
+  "title": "PV Thin-Film Annealing & Optoelectronic Screening (PV-007)",
+  "layout": "grid",
+  "columns": 2,
+  "nodes": [
+    {
+      "id": "dep",
+      "label": "Perovskite Deposition",
+      "sublabel": "Spin Coating (0.5 μm)",
+      "asset": "film_stack"
+    },
+    {
+      "id": "ann",
+      "label": "Thermal Annealing",
+      "sublabel": "380 K / 15 min",
+      "asset": "annealer"
+    },
+    {
+      "id": "jv",
+      "label": "J-V & EQE Sweep",
+      "sublabel": "AM 1.5G, Jsc (mA/cm²)",
+      "asset": "solar_sim"
+    },
+    {
+      "id": "pce",
+      "label": "PCE & FF Audit",
+      "sublabel": "Voc (V), PCE (%)",
+      "asset": "analyzer"
+    }
+  ],
+  "edges": [
+    {"source": "dep", "target": "ann", "label": "107 °C"},
+    {"source": "ann", "target": "jv", "label": "PV-007"},
+    {"source": "jv", "target": "pce", "label": "PCE (%)"}
+  ]
+}

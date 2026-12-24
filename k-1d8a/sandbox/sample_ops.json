@@ -1,0 +1,28 @@
+{
+  "ea_font": "Noto Sans CJK SC",
+  "operations": [
+    {
+      "op": "replace_text",
+      "slide": 1,
+      "old": "Pervoskite PV-007",
+      "new": "Perovskite PV-007 钙钛矿薄膜"
+    },
+    {
+      "op": "edit_table_cell",
+      "slide": 2,
+      "table_index": 0,
+      "row": 1,
+      "col": 1,
+      "new": "24.6%"
+    },
+    {
+      "op": "update_chart",
+      "slide": 2,
+      "chart_index": 0,
+      "categories": ["300K", "350K", "380K", "T80 Delta"],
+      "series": [
+        {"name": "PCE / Delta (%)", "values": [19.6, 22.0, 24.6, -1.4]}
+      ]
+    }
+  ]
+}

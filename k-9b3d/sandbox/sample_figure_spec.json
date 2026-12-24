@@ -1,0 +1,50 @@
+{
+  "source": {"path": "pv_devices.csv"},
+  "title": "Perovskite Thin-Film Optoelectronic Characterization (PV Cohort)",
+  "filename_stem": "fig1_pv_characterization",
+  "journal_column": "double",
+  "width_in": 7.0,
+  "height_in": 5.6,
+  "dpi": 300,
+  "panels": [
+    {
+      "id": "panel_box_pce",
+      "kind": "box",
+      "group_col": "anneal_group",
+      "value_col": "pce_pct",
+      "groups": ["300K", "350K", "380K"],
+      "title": "PCE Across Annealing Temperatures",
+      "ylabel": "PCE (%)",
+      "significance": true,
+      "error_bar": "SD",
+      "alpha": 0.05
+    },
+    {
+      "id": "panel_scatter_voc",
+      "kind": "scatter",
+      "x": "voc_v",
+      "y": "pce_pct",
+      "title": "Voc vs PCE (OLS + 95% CI)",
+      "xlabel": "Voc (V)",
+      "ylabel": "PCE (%)"
+    },
+    {
+      "id": "panel_paired_anneal",
+      "kind": "paired",
+      "pre_col": "pce_pre",
+      "post_col": "pce_post",
+      "title": "Paired Pre vs Post Annealing",
+      "ylabel": "PCE (%)"
+    },
+    {
+      "id": "panel_line_iso",
+      "kind": "line",
+      "x": "test_date",
+      "y": "pce_pct",
+      "series_col": "encapsulated",
+      "title": "Stability Over ISO Dates",
+      "xlabel": "Measurement Date",
+      "ylabel": "PCE (%)"
+    }
+  ]
+}

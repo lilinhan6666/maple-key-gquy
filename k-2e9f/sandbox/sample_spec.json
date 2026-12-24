@@ -1,0 +1,21 @@
+{
+  "source": {"path": "pv_raw.csv"},
+  "key_cols": ["device_id"],
+  "id_cols": ["device_id", "batch_zero_id", "wafer_serial_20d"],
+  "date_cols": ["test_date"],
+  "missing_codes": ["-999", "NA", "NULL", "0"],
+  "allow_zero_as_missing": false,
+  "measurements": [
+    {"column": "optical_power", "source_unit": "mW", "target_unit": "W"},
+    {"column": "anneal_temp", "source_unit": "K", "target_unit": "°C"},
+    {"column": "jsc_density", "source_unit": "mA/cm²", "target_unit": "A/m²"},
+    {"column": "pce_pct", "source_unit": "%", "target_unit": "%"},
+    {"column": "leak_current", "source_unit": "mA", "target_unit": "mA"}
+  ],
+  "soft_bounds": {
+    "pce_pct": {"min": 0, "max": 32}
+  },
+  "dedup": {
+    "strategy": "most_complete"
+  }
+}

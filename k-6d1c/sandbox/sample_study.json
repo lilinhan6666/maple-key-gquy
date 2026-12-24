@@ -1,0 +1,34 @@
+{
+  "title": "钙钛矿光伏薄膜退火工艺表征多步骤数据分析报告",
+  "research_question": "380 K 退火工艺与封装处理是否显著提升光伏薄膜器件的 PCE (%) 与稳定性？",
+  "id_col": "device_id",
+  "id_cols": ["device_id", "batch_code"],
+  "numeric_cols": ["pce_pre", "pce_post", "voc", "jsc", "ff", "anneal_k", "leak_ma"],
+  "date_cols": ["test_date"],
+  "required_cols": ["group", "voc", "jsc", "leak_ma"],
+  "soft_bounds": {
+    "pce_post": {"min": 5.0, "max": 32.0}
+  },
+  "primary_source": {"kind": "csv", "path": "pv_devices.csv"},
+  "mirror_source": {"kind": "sqlite", "path": "pv_snapshot.sqlite", "table": "pv_devices"},
+  "derive": [
+    {"name": "pce_gain", "kind": "diff", "a": "pce_post", "b": "pce_pre"},
+    {"name": "power_proxy", "kind": "expr", "expr": "voc * jsc * ff / 100.0"},
+    {"name": "pce_tier", "kind": "bin", "source": "pce_post", "edges": [0, 20.0, 24.0, 40.0], "labels": ["low", "mid", "high"]}
+  ],
+  "analyses": [
+    {"id": "desc_pce", "preset": "describe", "column": "pce_post", "by": "group"},
+    {"id": "cmp_welch", "preset": "group_compare", "method": "welch_t", "value_col": "pce_post", "group_col": "group", "groups": ["annealed_380K", "control_300K"]},
+    {"id": "cmp_kruskal", "preset": "group_compare", "method": "kruskal", "value_col": "pce_post", "group_col": "group"},
+    {"id": "pair_pce", "preset": "paired_compare", "method": "paired_t", "id_col": "device_id", "pre_col": "pce_pre", "post_col": "pce_post"},
+    {"id": "corr_vj", "preset": "correlation", "method": "pearson", "x": "voc", "y": "pce_post"},
+    {"id": "ols_pce", "preset": "ols", "y": "pce_post", "x": ["voc", "jsc", "anneal_k"]},
+    {"id": "cat_pass", "preset": "categorical", "method": "fisher", "row_col": "encapsulated", "col_col": "pass_t80"}
+  ],
+  "plots": [
+    {"id": "plot_paired", "kind": "paired_slope", "analysis_id": "pair_pce", "pre_col": "pce_pre", "post_col": "pce_post", "title": "Paired PCE Before vs After Annealing", "filename": "paired_pce.png"},
+    {"id": "plot_group", "kind": "violin", "analysis_id": "cmp_welch", "group_col": "group", "value_col": "pce_post", "title": "PCE by Annealing Condition", "filename": "group_pce.png"},
+    {"id": "plot_ols", "kind": "scatter_reg", "analysis_id": "ols_pce", "x": "voc", "y": "pce_post", "title": "Voc vs PCE Regression Cohort", "filename": "ols_voc_pce.png"},
+    {"id": "plot_dist", "kind": "hist", "column": "pce_post", "population": "analytic_cohort", "title": "Analytic Cohort PCE Distribution", "filename": "cohort_pce_hist.png"}
+  ]
+}

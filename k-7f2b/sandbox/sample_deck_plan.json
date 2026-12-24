@@ -1,0 +1,94 @@
+{
+  "title": "380 K Thermal Annealing Enhances Perovskite Thin-Film PCE",
+  "output_filename": "presentation.pptx",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "380 K 退火调控钙钛矿薄膜光伏器件光电性能",
+      "subtitle": "Perovskite Thin-Film PCE, Voc, Jsc & Stability Characterization (PV-007 Cohort)",
+      "authors": "Photovoltaic Materials Characterization Group",
+      "speaker_notes": {
+        "opening": "各位老师好，本次汇报围绕 380 K 退火调控钙钛矿薄膜光伏器件的实测效率与稳定性展开。",
+        "interpretation": "核心结果涵盖光电效率提升、晶界缺陷抑制以及千小时封装稳定性。",
+        "caveat_transition": "全部数据来自实验室小面积批次，接下来先看器件性能汇总。",
+        "qa_prep": "如询问测试标准，统一在 AM 1.5G 100 mW/cm² 下反向扫描测得。"
+      }
+    },
+    {
+      "kind": "content",
+      "title": "380 K 退火使平均 PCE 达到 24.6%，较 300 K 对照高 5.0 百分点",
+      "bullets": [
+        "最优器件 PV-007 实现 PCE = 24.6%，Voc = 1.18 V，Jsc = 25.4 mA/cm²，FF = 82.1%",
+        "相对 300 K 对照组（19.6%）绝对增益 +5.0 个百分点，T80 老化仅衰减 -1.4%",
+        "[Schematic] 适度热退火促进晶粒长大并钝化界面非辐射复合中心"
+      ],
+      "evidence": [
+        {
+          "source": "pv_paper.pdf",
+          "page": 1,
+          "locator": "Abstract",
+          "quote": "Device PV-007 annealed at 380 K achieved PCE of 24.6% with Voc of 1.18 V and Jsc of 25.4 mA/cm2",
+          "kind": "measured",
+          "confidence": "high",
+          "supports": "380 K peak efficiency",
+          "caveat": "n = 12 encapsulated cells"
+        }
+      ],
+      "computed_metrics": [
+        {
+          "name": "pce_absolute_gain",
+          "value": 5.0,
+          "formula": "pce_380 - pce_300",
+          "inputs": {"pce_380": 24.6, "pce_300": 19.6},
+          "tol": 0.01
+        }
+      ],
+      "chart": {
+        "categories": ["300K", "350K", "380K", "T80 Delta"],
+        "series": [{"name": "PCE / Delta (%)", "values": [19.6, 22.0, 24.6, -1.4]}]
+      },
+      "speaker_notes": {
+        "opening": "这一页直接呈现不同退火温度区间器件的光电参数对比。",
+        "interpretation": "右侧原生柱图同时展示了正向效率爬坡与千小时老化负向微衰减。",
+        "caveat_transition": "效率提升仍需与基线文献和封装成本权衡，下一页呈现三线表与电镜图。",
+        "qa_prep": "若问为何 380 K 优于 420 K，高温过退火会诱发碘空位迁移导致 FF 下降。"
+      }
+    },
+    {
+      "kind": "content",
+      "title": "三线表汇总各温区光伏参数，240-DPI 同栏原图佐证薄膜致密性",
+      "bullets": [
+        "380 K 批次在 Voc、Jsc 与 FF 三个维度均优于 300 K 与 350 K 批次",
+        "与前人未退火基线（19.6%，Prior Lab Baseline 2025）相比显著降低串联电阻",
+        "右侧为直接按同栏坐标裁剪自论文原稿的 J-V 特征区"
+      ],
+      "evidence": [
+        {
+          "source": "pv_paper.pdf",
+          "page": 2,
+          "locator": "Table 1 & Fig. 1",
+          "quote": "Table 1 summarizes the photovoltaic parameters across 300 K, 350 K, and 380 K",
+          "kind": "prior_baseline",
+          "attribution": "Prior Lab Baseline 2025",
+          "confidence": "high",
+          "supports": "parameter comparison",
+          "caveat": "reverse scan only"
+        }
+      ],
+      "table": {
+        "headers": ["Condition", "Voc (V)", "Jsc (mA/cm²)", "FF (%)", "PCE (%)"],
+        "rows": [
+          ["300 K Control", "1.09", "23.5", "76.5", "19.6"],
+          ["350 K Anneal", "1.14", "24.6", "78.8", "22.0"],
+          ["380 K Optimal", "1.18", "25.4", "82.1", "24.6"]
+        ]
+      },
+      "speaker_notes": {
+        "opening": "最后一页用规范学术三线表量化三组温区的核心光伏表征参数。",
+        "interpretation": "填充因子从 76.5% 提升至 82.1%，说明载流子传输界面损耗明显减弱。",
+        "caveat_transition": "当前仅完成单批次小面积验证，大面积组件涂布均匀性是下一阶段重点。",
+        "qa_prep": "关于正反扫迟滞指数，380 K 器件迟滞率低于 2.1%。"
+      }
+    }
+  ]
+}

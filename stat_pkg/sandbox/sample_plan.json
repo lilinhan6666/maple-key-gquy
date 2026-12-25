@@ -1,0 +1,17 @@
+{
+  "sources": {
+    "pv": {"path": "pv_devices.csv"},
+    "meta": {"path": "pv_meta.sqlite", "query": "WITH hi AS (SELECT * FROM batch_info) SELECT * FROM hi"}
+  },
+  "derive": [
+    {"table": "pv", "name": "pce_gain", "expr": "pce_post - pce_pre"}
+  ],
+  "tests": [
+    {"id": "t_welch", "table": "pv", "method": "welch_t", "value_col": "pce_post", "group_col": "anneal_group", "groups": ["380K", "300K"], "unit": "%"},
+    {"id": "t_kruskal", "table": "pv", "method": "kruskal", "value_col": "pce_post", "group_col": "recipe_code", "unit": "%"},
+    {"id": "t_paired", "table": "pv", "method": "paired_t", "id_col": "device_id", "pre_col": "pce_pre", "post_col": "pce_post", "unit": "%"},
+    {"id": "t_pearson", "table": "pv", "method": "pearson", "x": "voc", "y": "pce_post"},
+    {"id": "t_ols", "table": "pv", "method": "ols", "id_col": "device_id", "y": "pce_post", "x": ["voc", "jsc"], "unit": "%/unit"},
+    {"id": "t_fisher", "table": "pv", "method": "fisher", "row_col": "encapsulated", "col_col": "pass_t80"}
+  ]
+}

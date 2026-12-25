@@ -1,0 +1,49 @@
+{
+  "source_language": "en",
+  "target_language": "en",
+  "instruction": "修正钙钛矿薄膜光伏器件 PV-007 的 J-V 曲线图中拼写错误与单位上下标，擦除草稿水印，保持英文标签体系",
+  "edits": [
+    {
+      "id": "main_title",
+      "action": "edit",
+      "scenario": "multiline_erase",
+      "region": "top_title",
+      "source_text": "Pervoskite Thin-Film J-V Characteristics of PV-007 at 380 K (n = 12)",
+      "target_text": "Perovskite Thin-Film J-V Characteristics of PV-007 at 380 K (n = 12)",
+      "max_lines": 2,
+      "max_line_chars": 38,
+      "bbox": [40, 12, 600, 68],
+      "bbox_unit": "px"
+    },
+    {
+      "id": "y_axis",
+      "action": "edit",
+      "scenario": "symbol_fidelity",
+      "region": "left_axis",
+      "source_text": "Jsc (mA/cm2), d = 0.5 um",
+      "target_text": "Jsc (mA/cm²), d = 0.5 μm",
+      "bbox": [8, 130, 52, 340],
+      "bbox_unit": "px"
+    },
+    {
+      "id": "pce_badge",
+      "action": "keep",
+      "scenario": "typo_fix",
+      "region": "plot_inset",
+      "source_text": "PCE = 24.6 ± 0.4% (AM 1.5G)",
+      "target_text": "PCE = 24.6 ± 0.4% (AM 1.5G)",
+      "bbox": [360, 100, 580, 140],
+      "bbox_unit": "px"
+    },
+    {
+      "id": "draft_stamp",
+      "action": "erase",
+      "scenario": "multiline_erase",
+      "region": "bottom_right",
+      "source_text": "DRAFT-UNCHECKED",
+      "target_text": "",
+      "bbox": [440, 380, 610, 420],
+      "bbox_unit": "px"
+    }
+  ]
+}
